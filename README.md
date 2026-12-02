@@ -82,3 +82,4 @@ Com o PostgreSQL iniciado, execute:
 ```
 
 No Windows, use `.\gradlew.bat test`. Os testes incluem a verificação do carregamento do contexto da aplicação e das regras de estoque.
+docker exec -it miniecommerce-db psql -U admin -d miniecommerce -c "update produto set quantidade_em_estoque = 1000 where id = 1;"

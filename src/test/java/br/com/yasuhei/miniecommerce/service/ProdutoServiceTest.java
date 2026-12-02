@@ -1,5 +1,6 @@
 package br.com.yasuhei.miniecommerce.service;
 
+import br.com.yasuhei.miniecommerce.ProdutoNaoEncontradoException;
 import br.com.yasuhei.miniecommerce.application.port.out.ProdutoRepositoryPort;
 import br.com.yasuhei.miniecommerce.model.Produto;
 import org.junit.jupiter.api.Test;
@@ -7,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ProdutoServiceTest {
 
@@ -47,5 +49,24 @@ class ProdutoServiceTest {
         Produto resultado = service.comprar(1L, 3);
 
         assertEquals(7, resultado.getQuantidadeEmEstoque());
+    }
+
+    @Test
+    void deveLancarExcecaoQuandoProdutoNaoExiste() {
+        RepositoryFalso repository = new RepositoryFalso();
+        ProdutoService service = new ProdutoService(repository);
+
+        assertThrows(ProdutoNaoEncontradoException.class,
+                () -> service.comprar(999L, 1));
+    }
+
+    @Test
+    void deveLancarExcecaoQuandoEstoqueInsuficiente() {
+        RepositoryFalso repository = new RepositoryFalso();
+        repository.guardar(1L, new Produto("Camiseta", 29.99, 5));
+        ProdutoService service = new ProdutoService(repository);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.comprar(1L, 10));
     }
 }
