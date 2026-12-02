@@ -1,0 +1,11 @@
+package br.com.yasuhei.miniecommerce;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+@ResponseStatus(HttpStatus.NOT_FOUND)
+public class ProdutoNaoEncontradoException extends RuntimeException {
+    public ProdutoNaoEncontradoException(long id) {
+        super("Produto não encontrado: " + id);
+    }
+}
