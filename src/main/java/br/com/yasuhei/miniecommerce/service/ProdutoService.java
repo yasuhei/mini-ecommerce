@@ -1,18 +1,18 @@
 package br.com.yasuhei.miniecommerce.service;
 
 import br.com.yasuhei.miniecommerce.ProdutoNaoEncontradoException;
+import br.com.yasuhei.miniecommerce.application.port.out.ProdutoRepositoryPort;
 import br.com.yasuhei.miniecommerce.model.Produto;
-import br.com.yasuhei.miniecommerce.repository.ProdutoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ProdutoService {
 
-    private final ProdutoRepository repository;
+    private final ProdutoRepositoryPort repository;
 
-    public ProdutoService(ProdutoRepository repository) {
-        this.repository= repository;
+    public ProdutoService(ProdutoRepositoryPort repository) {
+        this.repository = repository;
     }
 
     @Transactional
