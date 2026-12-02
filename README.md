@@ -12,6 +12,10 @@ API REST de estudo para cadastro e consulta de produtos, compras e controle de e
 - Exemplos de estudo sobre threads, concorrência e locks no pacote `estudo`.
 - Testes unitários das regras de remoção de estoque.
 
+## Arquitetura
+
+O domínio `Produto` é separado da entidade JPA `ProdutoEntity`. O serviço utiliza portas de entrada e saída, e o adaptador de persistência faz o mapeamento entre o domínio e o banco.
+
 ## Tecnologias
 
 - Java 25
@@ -82,4 +86,11 @@ Com o PostgreSQL iniciado, execute:
 ```
 
 No Windows, use `.\gradlew.bat test`. Os testes incluem a verificação do carregamento do contexto da aplicação e das regras de estoque.
-docker exec -it miniecommerce-db psql -U admin -d miniecommerce -c "update produto set quantidade_em_estoque = 1000 where id = 1;"
+
+### Teste de carga de compras
+
+Com a aplicação em execução, cadastre um produto com pelo menos 200 unidades e confirme seu ID em `GET /produtos`. A classe `TesteCargaCompra` usa o ID **1** fixo na URL; se o produto tiver outro ID, ajuste a URL na classe antes de executá-la pela IDE.
+
+O teste envia 200 compras de uma unidade, com até 20 requisições simultâneas. Ele considera HTTP 200 como sucesso e repete respostas HTTP 409, até um total de 20 tentativas. Produto inexistente, estoque insuficiente ou outras respostas diferentes de 200 são contabilizados como falhas. Exceções de comunicação são impressas, mas não entram no contador de falhas; após um minuto, o resumo também pode ser exibido antes de todas as requisições terminarem. Cada execução pode consumir até 200 unidades do estoque.
+
+Após a separação da entidade de persistência, os produtos são armazenados na tabela `produtos`, com estoque na coluna `quantidade`. Dados da antiga tabela `produto` não são migrados automaticamente.

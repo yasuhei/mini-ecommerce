@@ -14,6 +14,7 @@ class ProdutoServiceTest {
 
     static class RepositoryFalso implements ProdutoRepositoryPort {
         private final Map<Long, Produto> dados = new HashMap<>();
+        private Produto salvo;
 
         void guardar(long id, Produto produto) {
             dados.put(id, produto);
@@ -31,6 +32,7 @@ class ProdutoServiceTest {
 
         @Override
         public Produto salvar(Produto produto) {
+            salvo = produto;
             return produto;
         }
 
@@ -49,6 +51,7 @@ class ProdutoServiceTest {
         Produto resultado = service.comprar(1L, 3);
 
         assertEquals(7, resultado.getQuantidadeEmEstoque());
+        assertEquals(resultado, repository.salvo);
     }
 
     @Test

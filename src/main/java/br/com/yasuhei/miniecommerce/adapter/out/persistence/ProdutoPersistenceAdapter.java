@@ -20,24 +20,21 @@ public class ProdutoPersistenceAdapter implements ProdutoRepositoryPort {
 
     @Override
     public Optional<Produto> buscarParaAtualizar(long id) {
-        return jpaRepository.buscarParaAtualizar(id);
+        return jpaRepository.buscarParaAtualizar(id).map(ProdutoMapper::paraDominio);
     }
 
     @Override
     public Optional<Produto> buscarPorId(long id) {
-        return jpaRepository.findById(id);
+        return jpaRepository.findById(id).map(ProdutoMapper::paraDominio);
     }
 
     @Override
     public Produto salvar(Produto produto) {
-        return jpaRepository.save(produto);
+        return ProdutoMapper.paraDominio(jpaRepository.saveAndFlush(ProdutoMapper.paraEntidade(produto)));
     }
 
     @Override
     public List<Produto> listarTodos() {
-        return jpaRepository.findAll();
+        return jpaRepository.findAll().stream().map(ProdutoMapper::paraDominio).toList();
     }
-
-    // implemente os outros três métodos delegando para o jpaRepository
-    // (findById, save, findAll)
 }

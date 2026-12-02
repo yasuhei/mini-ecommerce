@@ -1,26 +1,24 @@
 package br.com.yasuhei.miniecommerce.model;
 
-import jakarta.persistence.*;
-@Entity
 public class Produto {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
     private double preco;
     private int quantidadeEmEstoque;
-
-
+    private Long versao;
 
     public Produto(String nome, double preco, int quantidadeEmEstoque) {
         this.nome = nome;
         this.preco = preco;
         this.quantidadeEmEstoque = quantidadeEmEstoque;
     }
-    @Version
-    private Long versao;
-    protected  Produto() {
+
+    public Produto(Long id, String nome, double preco, int quantidadeEmEstoque, Long versao) {
+        this(nome, preco, quantidadeEmEstoque);
+        this.id = id;
+        this.versao = versao;
     }
+
 
     public Long getId() {
         return id;
@@ -36,6 +34,9 @@ public class Produto {
 
     public  int getQuantidadeEmEstoque() {
         return quantidadeEmEstoque;
+    }
+    public Long getVersao() {
+        return versao;
     }
 
     public  void removerDoEstoque(int quantidade) {

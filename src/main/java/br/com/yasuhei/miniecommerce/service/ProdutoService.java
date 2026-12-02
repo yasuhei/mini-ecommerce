@@ -27,7 +27,7 @@ public class ProdutoService implements ComprarProdutoUseCase, ListarProdutosUseC
         Produto produto = repository.buscarParaAtualizar(id)
                 .orElseThrow(() -> new ProdutoNaoEncontradoException(id));
         produto.removerDoEstoque(quantidade);
-        return produto;
+        return repository.salvar(produto);
     }
 
     @Override
