@@ -1,16 +1,19 @@
 package br.com.yasuhei.miniecommerce.exception;
 
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.client.HttpClientErrorException;
+
+import java.util.Map;
 
 
 @RestControllerAdvice
 public class TratadorDeErros {
 
-    @ExceptionHandler(HttpClientErrorException.class)
-    public ResponseEntity<String> tratarErroDoEstoque(HttpClientErrorException e) {
-        return ResponseEntity.status(e.getStatusCode()).body(e.getResponseBodyAsString());
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> tratarArgumentoInvalido(IllegalArgumentException e) {
+        return Map.of("erro", e.getMessage());
     }
 }
