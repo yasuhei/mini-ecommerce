@@ -1,9 +1,6 @@
 package br.com.yasuhei.miniecommerce.controller;
 
-import br.com.yasuhei.miniecommerce.application.port.in.BuscarProdutoUseCase;
-import br.com.yasuhei.miniecommerce.application.port.in.ComprarProdutoUseCase;
-import br.com.yasuhei.miniecommerce.application.port.in.CriarProdutoUseCase;
-import br.com.yasuhei.miniecommerce.application.port.in.ListarProdutosUseCase;
+import br.com.yasuhei.miniecommerce.application.port.in.*;
 import br.com.yasuhei.miniecommerce.model.Produto;
 import br.com.yasuhei.miniecommerce.dto.CompraRequest;
 import br.com.yasuhei.miniecommerce.dto.ProdutoRequest;
@@ -19,12 +16,14 @@ public class ProdutoController {
     private final ListarProdutosUseCase listarProdutosService;
     private final CriarProdutoUseCase criarProdutoUseCase;
     private final BuscarProdutoUseCase buscarProdutoUseCase;
+    private final ReporProdutoUseCase reporProdutoUseCase;
 
-    public ProdutoController(ComprarProdutoUseCase comprarProdutoService, ListarProdutosUseCase listarProdutosService, CriarProdutoUseCase criarProdutoUseCase, BuscarProdutoUseCase buscarProdutoUseCase) {
+    public ProdutoController(ComprarProdutoUseCase comprarProdutoService, ListarProdutosUseCase listarProdutosService, CriarProdutoUseCase criarProdutoUseCase, BuscarProdutoUseCase buscarProdutoUseCase, ReporProdutoUseCase reporProdutoUseCase) {
         this.comprarProdutoService = comprarProdutoService;
         this.listarProdutosService = listarProdutosService;
         this.criarProdutoUseCase = criarProdutoUseCase;
         this.buscarProdutoUseCase = buscarProdutoUseCase;
+        this.reporProdutoUseCase = reporProdutoUseCase;
     }
 
     @GetMapping("/produtos")
@@ -45,6 +44,11 @@ public class ProdutoController {
     @PostMapping("/produtos/{id}/comprar")
     public Produto comprar(@PathVariable long id, @RequestBody CompraRequest request) {
         return comprarProdutoService.comprar(id, request.quantidade());
+    }
+
+    @PostMapping("/produtos/{id}/repor")
+    public Produto repor(@PathVariable long id, @RequestBody CompraRequest request) {
+        return reporProdutoUseCase.repor(id, request.quantidade());
     }
 
 }

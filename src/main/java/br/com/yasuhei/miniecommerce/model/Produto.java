@@ -51,5 +51,11 @@ public class Produto {
         quantidadeEmEstoque -= quantidade;
     }
 
+    public void adicionarAoEstoque(int quantidade) {
+        if (quantidade <= 0) {
+            throw new IllegalArgumentException("Quantidade deve ser maior que zero");
+        }
+        quantidadeEmEstoque += quantidade;
+    }
 
 }

@@ -1,10 +1,7 @@
 package br.com.yasuhei.miniecommerce.service;
 
 import br.com.yasuhei.miniecommerce.ProdutoNaoEncontradoException;
-import br.com.yasuhei.miniecommerce.application.port.in.BuscarProdutoUseCase;
-import br.com.yasuhei.miniecommerce.application.port.in.ComprarProdutoUseCase;
-import br.com.yasuhei.miniecommerce.application.port.in.CriarProdutoUseCase;
-import br.com.yasuhei.miniecommerce.application.port.in.ListarProdutosUseCase;
+import br.com.yasuhei.miniecommerce.application.port.in.*;
 import br.com.yasuhei.miniecommerce.application.port.out.ProdutoRepositoryPort;
 import br.com.yasuhei.miniecommerce.model.Produto;
 import org.springframework.stereotype.Service;
@@ -13,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-public class ProdutoService implements ComprarProdutoUseCase, ListarProdutosUseCase, BuscarProdutoUseCase, CriarProdutoUseCase {
+public class ProdutoService implements ComprarProdutoUseCase, ListarProdutosUseCase, BuscarProdutoUseCase, CriarProdutoUseCase, ReporProdutoUseCase {
 
     private final ProdutoRepositoryPort repository;
 
@@ -43,5 +40,14 @@ public class ProdutoService implements ComprarProdutoUseCase, ListarProdutosUseC
     @Override
     public Produto criar(String nome, double preco, int quantidade) {
         return repository.salvar(new Produto(nome, preco, quantidade));
+    }
+
+    @Transactional
+    @Override
+    public Produto repor(long id, int quantidade) {
+        Produto produto = repository.buscarParaAtualizar(id)
+                .orElseThrow(() -> new ProdutoNaoEncontradoException(id));
+        produto.adicionarAoEstoque(quantidade);
+        return repository.salvar(produto);
     }
 }
